@@ -1,0 +1,882 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joschka von Rombs</title>
+<meta name="description" content="Engineering portfolio of Joschka von Rombs, mechanical engineering student.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* ============================================================
+   EDITING GUIDE
+   - Search for "EDIT:" to find every placeholder to replace.
+   - Photos: replace each <div class="ph">…</div> with
+     <img src="your-photo.jpg" alt="description">
+   - Colors live in the :root block right below.
+   ============================================================ */
+:root{
+  --bg:#F6F7F6; --surface:#FFFFFF; --ink:#1A2024; --muted:#5A666D;
+  --rule:#D8DEDE; --accent:#2E6B5E; --accent-ink:#FFFFFF;
+  --ph:#E9EDEC; --ph-line:#B9C4C2;
+  --banner-a:#1D3A34; --banner-b:#2E6B5E; --banner-ink:#F3F6F5;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111516; --surface:#181D1F; --ink:#E4E9E9; --muted:#9AA7AB;
+    --rule:#2B3336; --accent:#74B8A8; --accent-ink:#0E1312;
+    --ph:#1C2224; --ph-line:#3A4548;
+    --banner-a:#0F201D; --banner-b:#1E4A41; --banner-ink:#EEF3F2;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111516; --surface:#181D1F; --ink:#E4E9E9; --muted:#9AA7AB;
+  --rule:#2B3336; --accent:#74B8A8; --accent-ink:#0E1312;
+  --ph:#1C2224; --ph-line:#3A4548;
+  --banner-a:#0F201D; --banner-b:#1E4A41; --banner-ink:#EEF3F2;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding-inline:24px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.05}
+h2{font-size:clamp(2rem,4.5vw,2.8rem);font-weight:700;letter-spacing:.01em}
+h3{font-size:1.6rem;font-weight:600}
+p{margin:0;max-width:66ch}
+
+/* ---------- header / nav ---------- */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--surface);border-bottom:1px solid var(--rule)}
+.nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:12px}
+.brand{font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-decoration:none;margin-right:auto}
+.nav ul{display:flex;gap:4px 22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.nav ul a{color:var(--muted);text-decoration:none;font-size:.95rem;padding-block:4px;border-bottom:2px solid transparent}
+.nav ul a:hover{color:var(--ink)}
+.nav ul a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font:600 .8rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;padding:12px 18px;border:0;border-radius:2px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+
+/* ---------- banner ---------- */
+.banner{position:relative;overflow:hidden;color:var(--banner-ink);background:linear-gradient(120deg,var(--banner-a),var(--banner-b))}
+.banner canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
+.banner .wrap{position:relative;padding-block:clamp(64px,11vw,128px)}
+.banner h1{font-size:clamp(3rem,10vw,6.4rem);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+.cred{margin-top:18px;font-family:var(--mono);font-size:.85rem;letter-spacing:.04em;display:flex;flex-wrap:wrap;gap:6px 18px;opacity:.9}
+.banner .lede{margin-top:22px;font-size:1.1rem;max-width:52ch;opacity:.95}
+.page-banner .wrap{padding-block:clamp(44px,7vw,80px)}
+.page-banner h1{font-size:clamp(2.6rem,8vw,4.8rem)}
+
+/* ---------- sections ---------- */
+section.block{padding-block:clamp(48px,8vw,88px);border-bottom:1px solid var(--rule)}
+section.block:last-of-type{border-bottom:0}
+.eyebrow{font-family:var(--mono);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:block}
+.stack{display:grid;gap:18px}
+
+.about{display:grid;grid-template-columns:220px 1fr;gap:48px;align-items:start}
+.about .portrait{aspect-ratio:1;border-radius:50%;max-width:220px;width:100%}
+.about-cols{display:grid;gap:36px;margin-top:28px}
+.about-cols h3{margin-bottom:8px}
+.more{display:inline-block;margin-top:10px;font-weight:600;font-size:.92rem;text-decoration:none}
+.more:hover{text-decoration:underline}
+
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:32px}
+.skills h3{padding-bottom:8px;border-bottom:2px solid var(--accent);margin-bottom:14px}
+.skills ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+.quickid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-top:28px}
+dl.id{display:grid;grid-template-columns:auto 1fr;gap:14px 24px;margin:0}
+dl.id dt{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+dl.id dd{margin:0;overflow-wrap:anywhere}
+
+form.contact{display:grid;gap:14px;background:var(--surface);border:1px solid var(--rule);padding:24px}
+form.contact label{display:grid;gap:6px;font-size:.85rem;font-weight:500}
+form.contact input,form.contact textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:2px;padding:10px 12px;width:100%}
+form.contact textarea{min-height:120px;resize:vertical}
+.form-note{font-size:.85rem;color:var(--muted)}
+
+/* ---------- project entries ---------- */
+.entry{padding-block:clamp(40px,6vw,64px);border-bottom:1px solid var(--rule);display:grid;gap:18px}
+.entry:last-child{border-bottom:0}
+.entry .role{font-family:var(--body);font-size:1.05rem;font-weight:500;color:var(--muted)}
+.entry .dates{font-family:var(--mono);font-style:italic;font-size:.85rem;color:var(--accent)}
+.entry ul{margin:0;padding-left:20px;display:grid;gap:8px;max-width:70ch}
+.entry h4{font-family:var(--display);font-size:1.25rem;font-weight:600;margin:10px 0 0;letter-spacing:.02em}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gallery.two{grid-template-columns:repeat(2,1fr)}
+.gallery img,.gallery .ph{width:100%;aspect-ratio:4/3;object-fit:cover}
+.wide{aspect-ratio:16/8.7;width:100%}
+
+/* photo placeholder */
+.ph{display:grid;place-items:center;text-align:center;padding:12px;background:var(--ph);border:1.5px dashed var(--ph-line);color:var(--muted);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;max-width:100%}
+
+/* ---------- footer ---------- */
+footer.site{background:var(--surface);border-top:1px solid var(--rule);padding-block:36px}
+.foot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.foot .links{display:flex;gap:20px;flex-wrap:wrap}
+.foot .links a{text-decoration:none;font-weight:500}
+.foot small{color:var(--muted);font-size:.82rem}
+
+@media (max-width:760px){
+  .about,.quickid{grid-template-columns:1fr;gap:28px}
+  .about .portrait{max-width:160px}
+  .skills{grid-template-columns:1fr;gap:28px}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:420px){ .gallery,.gallery.two{grid-template-columns:1fr} .wrap{padding-inline:16px} }
+@media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto!important} }
+/* ---------- education ---------- */
+.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:32px}
+.edu-item{background:var(--surface);border:1px solid var(--rule);padding:24px;display:grid;gap:10px;align-content:start}
+.edu-item h3{font-size:1.45rem}
+.edu-item .school{font-weight:500;color:var(--muted)}
+.edu-item .dates{font-family:var(--mono);font-style:italic;font-size:.85rem;color:var(--accent)}
+.edu-item ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.doc{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);color:var(--accent);padding:8px 12px;font-size:.85rem;font-weight:600;text-decoration:none;border-radius:2px}
+.doc:hover{background:var(--accent);color:var(--accent-ink)}
+.doc::before{content:"PDF";font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;border:1px solid currentColor;padding:1px 4px}
+@media (max-width:760px){.edu{grid-template-columns:1fr}}
+/* ---------- references ---------- */
+.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.ref{background:var(--surface);border:1px solid var(--rule);padding:24px;display:grid;gap:8px;align-content:start}
+.ref h3{font-size:1.4rem}
+.ref .ref-title{font-weight:500;color:var(--muted);font-size:.92rem}
+.ref .ref-email{font-family:var(--mono);font-size:.82rem;color:var(--accent);overflow-wrap:anywhere}
+.ref p{font-size:.95rem}
+@media (max-width:760px){.refs{grid-template-columns:1fr}}
+/* ---------- photo boxes ---------- */
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:transparent}/* ---------- gallery captions ---------- */
+.gallery figure{margin:0;display:grid;gap:6px;align-content:start}
+.gallery figcaption{font-size:.82rem;line-height:1.4;color:var(--muted)}
+/* ---------- engineering page: centered text column ---------- */
+.entry > *:not(.gallery):not(.slider){max-width:70ch;width:100%;margin-inline:auto}/* ---------- engineering page: centered project headings ---------- */
+.entry h2,
+.entry .role,
+.entry .dates,
+.entry h4{text-align:center}
+/* ---------- fixed background photo + see-through sections ---------- */
+:root{--glass:rgba(246,247,246,.8)}                 /* light mode: white at 82% */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--glass:rgba(17,21,22,.8)}
+}
+:root[data-theme="dark"]{--glass:rgba(17,21,22,.8)}
+
+/* the photo: pinned to the screen, stays still while you scroll */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:url("background.jpeg") center / cover no-repeat;  /* EDIT: your photo */
+}
+
+/* banners: photo shows through with a dark tint for the white title */
+.banner{background:rgba(0,0,0,.35)}
+.banner canvas{display:none}
+
+/* content: frosted, semi-transparent white */
+section.block,
+#page-engineering > .wrap{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+/* makes the engineering page's panel run edge to edge like the home sections */
+#page-engineering > .wrap{
+  max-width:none;
+  padding-inline:max(24px, calc((100% - 932px) / 2));
+}
+/* ---------- split contact section ---------- */
+:root{--cs-dark:#1D3A34; --cs-light:#D3E2DE}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--cs-dark:#0F201D; --cs-light:#1C2A27}
+}
+:root[data-theme="dark"]{--cs-dark:#0F201D; --cs-light:#1C2A27}
+
+.contact-split{display:grid;grid-template-columns:1fr}
+.cs-left,.cs-right{padding:clamp(40px,6vw,80px) clamp(24px,5vw,64px)}
+.cs-left{background:var(--cs-dark);color:#F3F6F5}
+.cs-right{background:var(--cs-light)}
+
+.contact-split h2{text-transform:uppercase;letter-spacing:.12em;font-size:clamp(2.2rem,4.5vw,3.2rem)}
+.cs-bar{display:block;width:64px;height:6px;background:#9AA3A1;margin:22px 0 48px}
+
+/* Quick ID list */
+.cs-left dl.id{gap:18px 40px}
+.cs-left dl.id dt{font:500 1.05rem var(--body);letter-spacing:0;text-transform:none;color:inherit;padding-top:0}
+.cs-left dl.id dd{opacity:.9}
+.cs-left a{color:inherit}
+
+/* form: underline-only fields */
+.cs-right form.contact{background:none;border:0;padding:0;gap:28px}
+.cs-row{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cs-right input,.cs-right textarea{background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 4px}
+.cs-right textarea{min-height:120px}
+.cs-right ::placeholder{color:var(--muted)}
+.cs-submit{justify-self:center;background:none;border:0;cursor:pointer;color:var(--accent);font:600 1.3rem var(--body);padding:8px 16px}
+.cs-submit:hover{text-decoration:underline}
+
+/* hidden labels for screen readers */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (max-width:760px){
+  .contact-split,.cs-row{grid-template-columns:1fr}
+}
+/* =====================================================================
+   🎨 COLOR CONTROL PANEL
+   Change any value below, save, and refresh (Cmd+Shift+R).
+   Colors can be hex (#2E6B5E) or rgba(r,g,b,opacity) for see-through.
+   Use "transparent" to let the glass/photo show through.
+   Keep this block at the very END of your <style> so it wins.
+   ===================================================================== */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"]{
+
+  /* ---- Main text & accents ---- */
+  --text:            #1A2024;   /* body text and headings */
+  --text-muted:      #5A666D;   /* gray text: roles, captions, labels */
+  --accent:          #46546c;   /* links, dates, buttons, underlines */
+  --accent-ink:      #FFFFFF;   /* text on green buttons */
+  --lines:           #D8DEDE;   /* thin divider lines */
+
+  /* ---- Header bar (top) ---- */
+  --header-bg:           #FFFFFF;
+  --header-line:         #D8DEDE;   /* line under the header */
+  --header-name:         #1A2024;   /* your name */
+  --header-links:        #5A666D;   /* nav links */
+  --header-links-active: #1A2024;   /* hovered / current link */
+
+  /* ---- Banners (big title areas) ---- */
+  --banner-tint:     rgba(0,0,0,.35);   /* darkness over the photo */
+  --banner-title:    #F3F6F5;           /* big title text */
+
+  /* ---- See-through content sections (also used by Contact) ---- */
+  --glass:           rgba(246,247,246,.8);  /* last number = opacity */
+  --glass-blur:      6px;                    /* 0px = clear photo */
+
+  /* ---- Education & Reference cards ---- */
+  --card-bg:         #FFFFFF;
+  --card-border:     #D8DEDE;
+
+  /* ---- PDF Degree button ---- */
+  --pdf:             #46546c;   /* outline + text (and fill on hover) */
+  --pdf-hover-text:  #FFFFFF;
+
+  /* ---- Contact section ---- */
+  --cs-dark:         transparent;   /* left panel (Quick ID) tint */
+  --cs-left-text:    #1A2024;       /* left panel text */
+  --cs-light:        transparent;   /* right panel (form) tint */
+  --cs-right-text:   #1A2024;       /* right panel heading + typed text */
+  --cs-bar:          #9AA3A1;       /* short bars under headings */
+  --cs-field-line:   #1A2024;       /* underline under each field */
+
+  /* ---- Submit button ---- */
+  --cs-submit:            #46546c;  /* box outline, text, and hover fill */
+  --cs-submit-hover-text: #FFFFFF;  /* text once the box is filled */
+
+  /* ---- Footer ---- */
+  --footer-bg:       #FFFFFF;
+  --footer-links:    #46546c;
+}
+
+/* ---------- wiring: connects the colors above to the page ---------- */
+/* (you shouldn't need to edit below this line) */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"]{
+  --ink:var(--text); --muted:var(--text-muted); --rule:var(--lines);
+}
+header.site{background:var(--header-bg);border-bottom-color:var(--header-line)}
+header.site .brand{color:var(--header-name)}
+header.site .nav ul a{color:var(--header-links)}
+header.site .nav ul a:hover,
+header.site .nav ul a[aria-current="page"]{color:var(--header-links-active)}
+
+.banner{background:var(--banner-tint)}
+.banner h1,.banner .cred,.banner .lede{color:var(--banner-title)}
+
+section.block,#page-engineering > .wrap,.contact-split{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(var(--glass-blur));backdrop-filter:blur(var(--glass-blur));
+}
+
+.edu-item,.ref{background:var(--card-bg);border-color:var(--card-border)}
+
+.doc{border-color:var(--pdf);color:var(--pdf);background:transparent}
+.doc:hover{background:var(--pdf);color:var(--pdf-hover-text)}
+
+.cs-left{background:var(--cs-dark);color:var(--cs-left-text)}
+.cs-right{background:var(--cs-light);color:var(--cs-right-text)}
+.cs-right h2,.cs-right input,.cs-right textarea{color:var(--cs-right-text)}
+.cs-bar{background:var(--cs-bar)}
+.cs-right input,.cs-right textarea{border-bottom-color:var(--cs-field-line)}
+
+.cs-submit{
+  color:var(--cs-submit);
+  border:2px solid var(--cs-submit);border-radius:2px;padding:10px 28px;
+  background:linear-gradient(var(--cs-submit),var(--cs-submit)) left / 0% 100% no-repeat;
+  transition:background-size .3s ease, color .3s ease;
+}
+.cs-submit:hover,.cs-submit:focus-visible{
+  background-size:100% 100%;
+  color:var(--cs-submit-hover-text);
+  text-decoration:none;
+}
+
+footer.site{background:var(--footer-bg)}
+footer.site .links a{color:var(--footer-links)}
+
+/* ---------- wiring: connects the colors above to the page ---------- */
+/* (you shouldn't need to edit below this line) */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"]{
+  --ink:var(--text); --muted:var(--text-muted); --rule:var(--lines);
+}
+header.site{background:var(--header-bg);border-bottom-color:var(--header-line)}
+header.site .brand{color:var(--header-name)}
+header.site .nav ul a{color:var(--header-links)}
+header.site .nav ul a:hover,
+header.site .nav ul a[aria-current="page"]{color:var(--header-links-active)}
+
+.banner{background:var(--banner-tint);color:var(--banner-ink,var(--banner-title))}
+.banner h1,.banner .cred,.banner .lede{color:var(--banner-title)}
+
+section.block,#page-engineering > .wrap{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(var(--glass-blur));backdrop-filter:blur(var(--glass-blur));
+}
+
+.edu-item,.ref{background:var(--card-bg);border-color:var(--card-border)}
+
+.doc{border-color:var(--pdf);color:var(--pdf);background:transparent}
+.doc:hover{background:var(--pdf);color:var(--pdf-hover-text)}
+
+.cs-left{background:var(--cs-dark);color:var(--cs-left-text)}
+.cs-right{background:var(--cs-light);color:var(--cs-right-text)}
+.cs-right h2,.cs-right input,.cs-right textarea{color:var(--cs-right-text)}
+.cs-bar{background:var(--cs-bar)}
+.cs-right input,.cs-right textarea{border-bottom-color:var(--cs-field-line)}
+.cs-submit{color:var(--cs-submit)}
+
+footer.site{background:var(--footer-bg)}
+footer.site .links a{color:var(--footer-links)}
+/* ---------- contact section: white see-through background ---------- */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"]{
+  --cs-dark:       transparent;   /* left panel background */
+  --cs-light:      transparent;   /* right panel background */
+  --cs-left-text:  #1A2024;       /* left panel text (dark so it's readable) */
+}
+.contact-split{
+  background:var(--glass);
+  -webkit-backdrop-filter:blur(var(--glass-blur));
+  backdrop-filter:blur(var(--glass-blur));
+}
+/* ---------- Submit button: outlined box that fills on hover ---------- */
+.cs-submit{
+  border:2px solid var(--cs-submit);
+  border-radius:2px;
+  padding:10px 28px;
+  background:linear-gradient(var(--cs-submit),var(--cs-submit)) left / 0% 100% no-repeat;
+  transition:background-size .3s ease, color .3s ease;
+}
+.cs-submit:hover,
+.cs-submit:focus-visible{
+  background-size:100% 100%;   /* fills left to right */
+  color:#FFFFFF;               /* text color once filled */
+  text-decoration:none;
+}
+/* ---------- hide the gray bars under Quick ID / Contact Me ---------- */
+.cs-bar{display:none}
+.contact-split h2{margin-bottom:40px}
+/* ---------- uniform captioned photos ---------- */
+.gallery{--photo-h:260px}
+.gallery figure{display:grid;grid-template-rows:var(--photo-h) auto;gap:8px;margin:0;min-width:0;align-content:start}
+.gallery figure img{width:auto;height:auto;max-width:100%;max-height:var(--photo-h);aspect-ratio:auto;object-fit:contain;background:transparent;align-self:end;justify-self:start}
+.gallery figcaption{text-align:left}
+/* ---------- slideshow gallery ---------- */
+.slider{display:grid;gap:10px;outline-offset:4px}
+.sl-stage{position:relative;aspect-ratio:16/10;max-width:100%;overflow:hidden;background:transparent}
+.sl-main{display:block;width:100%;height:100%;object-fit:contain}
+.sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:4px}
+.sl-btn:hover{background:rgba(0,0,0,.65)}
+.sl-prev{left:10px}
+.sl-next{right:10px}
+.sl-count{position:absolute;right:10px;bottom:10px;font:500 .75rem/1 var(--mono);background:rgba(0,0,0,.55);color:#fff;padding:5px 8px}
+.sl-cap{font-size:.9rem;color:var(--muted);min-height:1.5em;margin:0}
+.sl-thumbs{position:relative;display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.sl-thumbs button{flex:0 0 auto;width:96px;aspect-ratio:4/3;padding:0;border:2px solid transparent;background:none;cursor:pointer;opacity:.5}
+.sl-thumbs button:hover{opacity:.8}
+.sl-thumbs button[aria-current="true"]{opacity:1;border-color:var(--accent)}
+.sl-thumbs img{display:block;width:100%;height:100%;object-fit:cover}
+/* ---------- slideshow tweaks: centered caption + thumbnails, no counter ---------- */
+.sl-cap{text-align:center;max-width:none}
+.sl-thumbs button:first-child{margin-left:auto}
+.sl-thumbs button:last-child{margin-right:auto}
+.sl-count{display:none}
+</style>
+</head><body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#home">Joschka von Rombs</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#home" data-link="home">Home</a></li>
+        <li><a href="#engineering" data-link="engineering">Engineering Experience</a></li>
+      </ul>
+    </nav>
+    <!-- EDIT: point this at your hosted resume PDF (e.g. resume.pdf next to this file) -->
+    <a class="btn" href="Joschka_von_Rombs_Resume.pdf" target="_blank" rel="noopener">Download my resume</a>
+  </div>
+</header>
+
+<main>
+<!-- =================================================== HOME -->
+<div id="page-home" data-page="home">
+  <section class="banner">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Joschka<br>von Rombs</h1>
+      <div class="cred">
+        <span>B.S. Integrated Engineering (Mechanical Focus) · exp. Dec 2027</span>
+        <span>| A.S. Engineering · 2022 - 2025</span>
+      </div>
+      <p class="lede">Mechanical engineering student with hands-on prototype-build and manufacturing experience, focused on engineering sustainability in manufacturing.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap about">
+      <!-- EDIT: replace with <img class="portrait" src="headshot.jpg" alt="Joschka von Rombs" style="object-fit:cover"> -->
+<img class="portrait" src="Headshot.jpeg" alt="Joschka von Rombs" style="object-fit:cover">      <div>
+        <h2>Engineer, Mechanic, Builder.</h2>
+        <div class="about-cols">
+          <div>
+            <h3>Engineering Experience</h3>
+            <p>I'm an Engineering student in the Iron Range Engineering program (IRE) at Minnesota State University, Mankato, a work-based model built around 24 months of internship and co-op experience. Throughout my time at Santa Barbara City College, I gained a strong foundation in Mathematics, Physics, and introductory Engineering Courses, laying the technical groundwork for my hands-on problem-solving abilities. Combined with my ongoing engineering courses, personal projects, and role as a Manufacturing Engineering Intern at Geoship, I have been able to develop and refine my skills in rapid prototyping, DFM/A, and hands-on problem solving. These experiences have also taught me the value of adaptability and dependability while being able to take on any task no matter its size, and deliver in resource-constrained environments.
+</p>
+            <a class="more" href="#engineering">See engineering experience &rarr;</a>
+          </div>
+          <div>
+            <h3>Other Passions</h3>
+            <!-- EDIT: make this personal -->
+            <p>Outside of work and school, I love working on cars and motorcycles and have done so since my sophomore year of High School. Building things, whether that be through woodworking, welding/metalwork, CAD, or some other medium, have always been some of my most fulfilling experiences. Staying active, whether that be through soccer, basketball, surfing, or hiking and exploring are some the best ways I have found to create and maintain the healthiest balance of work/school/life as possible. 
+</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section class="block" id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="edu">
+
+        <div class="edu-item">
+          <h3>B.S. in Integrated Engineering with Mechanical Focus </h3>
+          <div class="school">Minnesota State University, Mankato · Iron Range Engineering</div>
+          <div class="dates">Expected December 2027</div>
+          <ul>
+            <li>Work-based education model with 24 months of internship and co-op experience</li>
+            <li>Focus in Mechanical Engineering</li>
+          </ul>
+          <!-- EDIT: put these PDFs in your portfolio folder with these exact names, or delete a line you don't need -->
+          <div class="docs">
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <h3>A.S. in Engineering</h3>
+          <div class="school">Santa Barbara City College</div>
+          <div class="dates">Graduated May 2025</div>
+          <ul>
+            <li>3.6 GPA</li>
+            <li>Calculus tutor</li>
+            <li>Prerequisite coursework for the B.S.</li>
+          </ul>
+                    <div class="docs">
+            <a class="doc" href="AS_Engineering.pdf" target="_blank" rel="noopener">Degree</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section><section class="block">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Computer</h3>
+          <ul>
+            <li>Onshape</li><li>Fusion 360</li><li>AutoCAD</li><li>Shapr3D</li>
+            <li>MATLAB/Simulink/Simscape</li><li>Python</li><li>PSpice</li>
+            <li>OBDII diagnostics, ALLDATA</li><li>Notion, Google Workspace</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Practical</h3>
+          <ul>
+            <li>3D printing (Bambu Lab, Prusa): designing, slicing, troubleshooting, maintenance</li>
+            <li>Hand, power, and pneumatic tools; MIG welding</li>
+            <li>Rapid Iterative Prototyping</li>
+            <li>DFM/A Design Support</li>
+            <li>Fabrication: Wood, Metal, CAD</li>
+            <li>Safety: Lockout/Tagout (LOTO)</li> 
+            <li>Lab: Tensile (Frank Bacon FB-200EM) and compression (Gilson MC_300PR) testing</li> 
+            <li>Automotive/Motorcycle diagnosis, maintenance, repair, and engine swaps</li>
+            <li>Heavy Machinery: Boom lifts, skid steers, forklifts, scissor lifts</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Language</h3>
+          <ul>
+            <li>Bilingual in English and German</li>
+          </ul>
+          <h3 style="margin-top:28px">Strengths</h3>
+          <ul>
+            <li>Hands-on problem solving</li>
+            <li>Team collaboration and leadership</li>
+            <li>Adaptability and dependability in resource-constrained environments</li>
+            <li>Clear direct communication both technical and proffesional</li>
+
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section class="block" id="references">
+    <div class="wrap">
+      <h2>References</h2>
+      <div class="refs">
+
+        <div class="ref">
+          <h3>Jason Hill</h3>
+          <div class="ref-title">Senior Manufacturing Engineer · Geoship</div>
+          <div class="ref-email">Jnhill@outlook.com</div>
+          <p>Jason is my direct supervisor and mentor at Geohip.</p>
+        </div>
+
+        <div class="ref">
+          <h3>Mark Schefter</h3>
+          <div class="ref-title">Manufacturing Engineer · Geoship</div>
+          <div class="ref-email">Mark@schefter.com</div>
+          <p>I've worked under/with Mark for a significant amount of time at Geoship.</p>
+        </div>
+
+        <div class="ref">
+          <h3>Kyle Sears</h3>
+          <div class="ref-title">Senior Product Engineer · Geoship</div>
+          <div class="ref-email">kjsears17@gmail.com</div>
+          <p>I worked closely with Kyle at Geoship, most notably to finish the AMMA 1 prototype, where we turned engineering problems into hands-on fixes on the build.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+    <section class="contact-split" id="contact">
+    <div class="cs-left">
+      <h2>Quick ID</h2>
+      <span class="cs-bar"></span>
+      <dl class="id">
+        <dt>Phone</dt><dd>(415) 312-9912</dd>
+        <dt>Email</dt><dd>joschka.von.rombs@ire.minnstate.edu</dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/joschkavonrombs" target="_blank" rel="noopener">linkedin.com/in/joschkavonrombs</a></dd>
+        <dt>Location</dt><dd>San Francisco, CA</dd>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<!-- =================================================== ENGINEERING -->
+<div id="page-engineering" data-page="engineering" hidden>
+  <section class="banner page-banner">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap"><h1>Engineering Experience</h1></div>
+  </section>
+
+  <div class="wrap">
+    <article class="entry">
+      <h2>Geoship</h2>
+      <div class="role">Manufacturing Engineering Intern · Grass Valley, CA</div>
+      <div class="dates">January 2026 – Present</div>
+      <p>As a Manufacturing Engineering Intern at Geoship, I spent the first six months supporting the build and verification of AMMA 1, a first-of-its-kind bioceramic geodesic dome home with two stories and 1,600 square feet of living space. That support was hands-on: building alongside the crew and working out how to translate CAD models into the physical structure. I now own roughly 30% of the manufacturing workstreams for our next prototype.
+</p>
+      <ul>
+        <li>Led finishing-stage build phases on AMMA 1, resolving structural, aesthetic, and resource problems onsite in real time.</li>
+        <li>Cut technical drawing turnaround for critical installation phases from days to hours by working onsite alongside the build team.</li>
+        <li>Coordinated logistics and sourced parts and materials to fill gaps during critical build phases and keep the schedule on track.</li>
+        <li>Develop factory capability and pre-installation assembly processes and tooling/jigs for the next prototype.</li>
+        <li>Support the design team through DFM integration and prototype testing and verification.</li>
+      </ul>
+      <!-- EDIT: replace placeholders with build photos -->
+          <div class="slider">
+        <figure>
+          <img src="domeshellearly.jpeg" alt="AMMA 1 dome shell in its early build stages">
+          <figcaption> AMMA 1 early stages shell. </figcaption>
+        </figure>
+        <figure>
+          <img src="HoldingDomeSkin.PNG" alt="Holding a section of dome skin during AMMA 1 shell repair">
+          <figcaption>AMMA 1 shell repair.</figcaption>
+        </figure>
+        <figure>
+          <img src="insidedome.jpeg" alt="Interior of AMMA 1 showing the loft floor">
+          <figcaption>AMMA 1 loft floor. </figcaption>
+        </figure>
+        <figure>
+          <img src="domepunchouts.jpeg" alt="Build work on the AMMA 1 dome">
+          <figcaption>AMMA 1 work.</figcaption>
+        </figure>
+        <figure>
+          <img src="Dometopwork.jpeg" alt="Validation work on top of the AMMA 1 dome">
+          <figcaption>AMMA 1 validation work.</figcaption>
+        </figure>
+        <figure>
+          <img src="Domecompletesunset.jpeg" alt="Completed AMMA 1 dome home at sunset">
+          <figcaption>AMMA 1 complete.</figcaption>
+        </figure>
+        <figure>
+          <img src="DFMprototyping.jpeg" alt="DFM and prototype verification work at Geoship">
+          <figcaption>DFM/prototype verification work.</figcaption>
+        </figure>
+      </div>
+      <h3 style="margin-top:32px">AMMA 1 Build Series</h3>
+      <div style="position:relative;aspect-ratio:16/9;margin-top:12px;border-radius:4px;overflow:hidden;background:#000">
+        <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=PLsL0R4_vJP37EzwqZaWJ85hYOfuonjPxV"
+                title="AMMA 1 build series on YouTube" loading="lazy"
+                style="position:absolute;inset:0;width:100%;height:100%;border:0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </article>
+
+    <article class="entry">
+      <h2>1994 Toyota 4Runner Engine Swap</h2>
+      <div class="role">Personal Project </div>
+      <div class="dates">June 2026  – August 2026</div>
+      <p>Swapped a 3.4L 5VZ-FE V6 into my daily-driver 1994 4Runner, replacing the original 3.0L to improve reliability, fuel economy, power, and ease of maintenance. I owned every phase, from donor vehicle procurement through final completion, while working full time and taking summer courses. The hardest part was integrating the newer engine's emissions equipment so the truck can pass smog in California. It now has over 5000 miles on the new engine with no trouble codes.</p>
+      <ul>
+        <li>Replaced all engine seals, the timing belt, the water pump, and the clutch while the engine was out of the vehicle, to set the new powertrain up for long-term reliability.</li>
+        <li>Integrated the 5VZ-FE emissions system: fabricated custom mounts to relocate the EVAP canister, replaced the factory airbox with a compact, quality pod filter, routed vacuum and tank vent lines using routing diagrams, forum research, and donor vehicle photos, and wired in the newer sensors, including specifying a vapor pressure sensor that reads within the ECU's expected range.</li>
+        <li>Designed and 3D printed custom parts, including a connector sleeve that joins the 3.0L and 3.4L cruise control cables under tension, plus brackets, interior trim, and latch parts.</li>
+        <li>Adapted the truck's systems to the new engine: plumbed fuel, cooling, and power steering; modified the starter, throttle cable bracket, and clutch line support mounting; swapped the A/C compressor clutch; soldered a resistor into the tachometer circuit; and built a custom battery tray.</li>
+        <li>Managed the project schedule and budget, tracking more than 30 tasks through completion and sourcing parts from specialty swap suppliers (ToyOnlySwaps, Offroad Solutions), eBay, RockAuto, and local stores to balance cost against lead time.</li>
+      </ul>
+             <div class="slider">
+        <figure>
+          <img src="donorcar.jpeg" alt="Donor vehicle, a 1997 Toyota T100 4x4 with a manual transmission">
+          <figcaption> Donor Vehicle 1997 T100 4X4 Manual.</figcaption>
+        </figure>
+        <figure>
+          <img src="pullingdonormotorcrop.jpeg" alt="Pulling the 3.4L engine from the donor T100">
+          <figcaption>Pulling donor motor.</figcaption>
+        </figure>
+        <figure>
+          <img src="pullingoldmotorcrop.jpeg" alt="Original 3.0L engine removed from the 4Runner">
+          <figcaption>Old 3.0 finally out.</figcaption>
+        </figure>
+        <figure>
+          <img src="swapinenginebay.jpeg" alt="Empty 4Runner engine bay and bell housing prepped for the new engine">
+          <figcaption>Engine bay and bell housing prep.</figcaption>
+        </figure>
+        <figure>
+          <img src="Newmotorin.jpeg" alt="3.4L V6 mounted in the 4Runner engine bay for the first time">
+          <figcaption>3.4L mounted in the 4Runner for the first time.</figcaption>
+        </figure>
+        <figure>
+          <img src="cruisecontroladapter.jpeg" alt="3D printed sleeve joining the 3.0L and 3.4L cruise control cables in the engine bay">
+          <figcaption>3D printed cruise control cable adapter.</figcaption>
+        </figure>
+        <figure>
+          <img src="Swapdone.jpeg" alt="Completed 3.4L engine swap in the 1994 4Runner">
+          <figcaption>Swap Complete!</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="entry">
+      <h2>Cirrus Aircraft - Rear Stabilizer Aft Trim Tool</h2>
+      <div class="role">Industry Design Project · Remote/Duluth, MN</div>
+      <div class="dates">September 2025 – December 2025 </div>
+      <p>Semester-long design project with Cirrus Aircraft to reduce manufacturing delays caused by outdated trimming tools. Our team replaced the legacy cutting router with an off-the-shelf Milwaukee die grinder and designed an adapter that mounts it to the existing trim guide track. Technicians keep their familiar workflow, and a worn tool can now be swapped out quickly. The project was mostly remote, with a factory visit and walkthrough where assembly technicians gave feedback on the design.</p>
+      <ul>
+        <li>Performed root cause analysis of the trimming delays to define the design requirements.</li>
+        <li>Created all CAD models, including the adapter that fits the die grinder to the existing guide track, in Fusion 360.</li>
+        <li>Led communication with senior manufacturing engineers through recurring meetings and weekly email updates.</li>
+       <li>Coordinated the project timeline and team responsibilities, and documented design decisions for the client.</li>
+
+      </ul>
+             <div class="slider">
+        <figure>
+          <img src="originalrouter.jpg" alt="Original cutting router used for rear stabilizer trimming">
+          <figcaption> Original cutting router the new tool replaces.</figcaption>
+        </figure>
+        <figure>
+          <img src="rearstab.jpeg" alt="Cirrus rear stabilizer at the aft trim station">
+          <figcaption>Rear stabilizer Trim.</figcaption>
+        </figure>
+        <figure>
+          <img src="RCA.jpeg" alt="Root cause analysis of the trimming delays">
+          <figcaption>Root cause analysis of the trimming delays.</figcaption>
+        </figure>
+        <figure>
+          <img src="adaptercad.jpeg" alt="Fusion 360 CAD model of the die grinder adapter">
+          <figcaption>Fusion 360 Adapter Model.</figcaption>
+        </figure>
+        <figure>
+          <img src="3dprintadapter1.jpg" alt="3D printed adapter prototype fitted to the new die grinder">
+          <figcaption>3D printed adapter prototype with new die grinder.</figcaption>
+        </figure>
+        <figure>
+          <img src="3dprintadapter2.jpg" alt="3D printed die grinder adapter prototype, second view">
+          <figcaption>Adapter prototype, second view.</figcaption>
+        </figure>
+      </div>
+    </article>
+    <article class="entry">
+      <h2>1969 Honda CT70 Restoration</h2>
+      <div class="role">Personal Project</div>
+      <div class="dates">February 2022  – June 2022 </div>
+      <p>Full restoration of a 1969 Honda CT70 I found sitting, in unknown condition, at the auto shop where I worked in high school. I worked through every system on the bike, from the powertrain to the electrical, and brought it back to life as a little ripper.</p>
+      <ul>
+        <li>Stripped the bike down completely, then sandblasted and repainted the frame.</li>
+        <li>Fully rebuilt the powertrain.</li>
+        <li>Replaced the entire wiring harness and rewired the bike.</li>
+        <li>Replaced the broken swingarm, handlebar, and seat.</li>
+        <li>Planned and managed the project timeline and budget.</li>
+      </ul>
+               <div class="slider">
+        <figure>
+          <img src="CT70initial.JPG" alt="Honda CT70 mini-bike in its original condition before restoration">
+          <figcaption> Initial state of mini-bike.</figcaption>
+        </figure>
+        <figure>
+          <img src="CT70disassembled.jpeg" alt="CT70 fully disassembled into its parts">
+          <figcaption>Fully Disassembled.</figcaption>
+        </figure>
+       <figure>
+          <img src="Ct70paintcrop.jpeg" alt="Freshly painted CT70 frame and parts">
+          <figcaption>Paint.</figcaption>
+        </figure>
+         <figure>
+          <img src="PowertrainCT70.jpeg" alt="CT70 engine and powertrain during rebuild">
+          <figcaption>Powertrain Rebuild.</figcaption>
+        </figure>
+         <figure>
+          <img src="CT70reassembly.jpeg" alt="Restored CT70 parts laid out before reassembly">
+          <figcaption>Before Reassembly.</figcaption>
+        </figure>
+         <figure>
+          <img src="CT70done.jpeg" alt="Fully restored CT70 mini-bike">
+          <figcaption>Restoration Complete.</figcaption>
+        </figure>
+      </div>
+    </article>
+    <!-- EDIT: copy this block to add another project (e.g. an Iron Range Engineering project)
+    <article class="entry">
+      <h2>Project Title</h2>
+      <div class="role">Role or course · Location</div>
+      <div class="dates">2027 January – May</div>
+      <p>One-paragraph summary: the problem, what you did, the result.</p>
+      <h4>Executive Summary</h4>  <h4>Slide Deck</h4>  <h4>Final Paper</h4>
+      <div class="slider"><img src="photo1.jpg" alt=""><img src="photo2.jpg" alt=""><img src="photo3.jpg" alt=""></div>
+    </article>
+    -->
+  </div>
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <small>&copy; 2026 Joschka von Rombs</small>
+  </div>
+</footer>
+
+<script>
+/* Simple page switching: #home, #engineering, #passions */
+(function(){
+  const pages=[...document.querySelectorAll('[data-page]')];
+  const links=[...document.querySelectorAll('[data-link]')];
+  function show(){
+    let h=(location.hash||'#home').slice(1);
+    let target=h;
+    if(!pages.some(p=>p.dataset.page===h)) target='home';
+    pages.forEach(p=>p.hidden=p.dataset.page!==target);
+    links.forEach(a=>{ if(a.dataset.link===target) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    if(h===target) window.scrollTo(0,0);
+    else { const el=document.getElementById(h); if(el) el.scrollIntoView(); }
+    drawAll();
+  }
+  addEventListener('hashchange',show);
+
+  /* Geodesic triangle pattern behind banners */
+  function draw(c){
+    const r=c.getBoundingClientRect(); if(!r.width) return;
+    const dpr=devicePixelRatio||1; c.width=r.width*dpr; c.height=r.height*dpr;
+    const x=c.getContext('2d'); x.scale(dpr,dpr);
+    x.strokeStyle='#ffffff'; x.lineWidth=1;
+    const s=64, hgt=s*Math.sqrt(3)/2;
+    for(let row=-1; row*hgt<r.height+hgt; row++){
+      const off=(row%2)*s/2;
+      for(let col=-1; col*s<r.width+s; col++){
+        const px=col*s+off, py=row*hgt;
+        x.beginPath(); x.moveTo(px,py); x.lineTo(px+s,py); x.lineTo(px+s/2,py+hgt); x.closePath(); x.stroke();
+        if((row*7+col*3)%11===0){ x.fillStyle='rgba(255,255,255,.35)'; x.fill(); }
+      }
+    }
+  }
+  function drawAll(){ document.querySelectorAll('.banner canvas').forEach(draw); }
+  addEventListener('resize',drawAll);
+
+  
+  show();
+})();
+</script>
+<script>
+/* Slideshow galleries: any <div class="slider"> with <figure> or <img> inside */
+document.querySelectorAll('.slider').forEach(function(sl){
+  var items=[].slice.call(sl.children).map(function(el){
+    var img=el.tagName==='IMG'?el:el.querySelector('img');
+    if(!img) return null;
+    var c=el.querySelector('figcaption');
+    return {src:img.getAttribute('src'),alt:img.getAttribute('alt')||'',cap:c?c.textContent.trim():''};
+  }).filter(Boolean);
+  if(!items.length) return;
+  sl.innerHTML='<div class="sl-stage"><img class="sl-main" alt="">'+
+    '<button type="button" class="sl-btn sl-prev" aria-label="Previous photo">&#8249;</button>'+
+    '<button type="button" class="sl-btn sl-next" aria-label="Next photo">&#8250;</button>'+
+    '<span class="sl-count"></span></div><p class="sl-cap"></p><div class="sl-thumbs"></div>';
+  var main=sl.querySelector('.sl-main'),cap=sl.querySelector('.sl-cap'),
+      count=sl.querySelector('.sl-count'),thumbs=sl.querySelector('.sl-thumbs'),i=0;
+  items.forEach(function(it,n){
+    var b=document.createElement('button');
+    b.type='button'; b.setAttribute('aria-label','Show photo '+(n+1));
+    b.innerHTML='<img src="'+it.src+'" alt="">';
+    b.onclick=function(){show(n)};
+    thumbs.appendChild(b);
+  });
+  function show(n){
+    i=(n+items.length)%items.length;
+    main.src=items[i].src; main.alt=items[i].alt;
+    cap.textContent=items[i].cap;
+    count.textContent=(i+1)+' / '+items.length;
+    [].forEach.call(thumbs.children,function(b,k){b.setAttribute('aria-current',k===i?'true':'false')});
+    var t=thumbs.children[i];
+    thumbs.scrollTo({left:t.offsetLeft-thumbs.clientWidth/2+t.clientWidth/2,behavior:'smooth'});
+  }
+  sl.querySelector('.sl-prev').onclick=function(){show(i-1)};
+  sl.querySelector('.sl-next').onclick=function(){show(i+1)};
+  sl.tabIndex=0;
+  sl.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft') show(i-1);
+    if(e.key==='ArrowRight') show(i+1);
+  });
+  var x0=null;
+  main.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  main.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>40) show(dx<0?i+1:i-1);
+    x0=null;
+  });
+  if(items.length<2) sl.querySelectorAll('.sl-btn,.sl-thumbs,.sl-count').forEach(function(el){el.hidden=true});
+  show(0);
+});
+</script>
+</body></html>
